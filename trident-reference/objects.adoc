@@ -387,7 +387,7 @@ Per ulteriori informazioni su come costruire questi oggetti, fare riferimento a.
 [[trident-storagepool-objects]]
 == OggettiTrident `StoragePool`
 
-I pool di archiviazione rappresentano le diverse posizioni disponibili per il provisioning su ciascun backend. Per ONTAP, questi corrispondono agli aggregati nelle SVM. Per NetApp HCI/ SolidFire, questi corrispondono alle bande QoS specificate dall'amministratore. Ogni pool di archiviazione ha un set di attributi di archiviazione distinti, che ne definiscono le caratteristiche prestazionali e di protezione dei dati.
+I pool di storage rappresentano le posizioni distinte disponibili per il provisioning su ciascun backend. Per ONTAP, questi corrispondono agli aggregati negli SVM. Per SolidFire, questi corrispondono alle bande QoS specificate dall'amministratore. Ogni pool di storage ha un insieme di attributi di storage distinti, che ne definiscono le caratteristiche prestazionali e le caratteristiche di protezione dei dati.
 
 A differenza degli altri oggetti qui presenti, i candidati del pool di storage vengono sempre rilevati e gestiti automaticamente.
 

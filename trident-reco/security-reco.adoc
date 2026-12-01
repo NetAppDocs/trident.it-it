@@ -34,10 +34,10 @@ Per i backend ONTAP che utilizzano i driver di archiviazione SAN, Trident può i
 
 
 
-[[use-chap-authentication-with-netapp-hci-and-solidfire-backends]]
-== Utilizza l'autenticazione CHAP con backend NetApp HCI e SolidFire
+[[use-chap-authentication-with-element-software-solidfire-backends]]
+== Usa l'autenticazione CHAP con i backend del software Element (SolidFire)
 
-NetApp consiglia di implementare CHAP bidirezionale per garantire l'autenticazione tra un host e i backend NetApp HCI e SolidFire. Trident utilizza un oggetto segreto che include due password CHAP per tenant. Quando Trident viene installato, gestisce i segreti CHAP e li memorizza in un `tridentvolume` oggetto CR per il PV corrispondente. Quando si crea un PV, Trident utilizza i segreti CHAP per avviare una sessione iSCSI e comunicare con il sistema NetApp HCI e SolidFire tramite CHAP.
+NetApp consiglia di implementare CHAP bidirezionale per garantire l'autenticazione tra un host e il backend del software Element. Trident utilizza un oggetto secret che include due password CHAP per tenant. Quando installi Trident, Trident gestisce i secret CHAP e li memorizza in un  `tridentvolume`oggetto CR per il PV corrispondente. Quando crei un PV, Trident utilizza i secret CHAP per avviare una sessione iSCSI e comunicare con il sistema Element tramite CHAP.
 
 
 NOTE: I volumi creati da Trident non sono associati ad alcun gruppo di accesso ai volumi.

@@ -153,8 +153,8 @@ Oppure https://docs.docker.com/engine/install/["seguire le istruzioni per la dis
 +
 [source, console]
 ----
-wget https://github.com/NetApp/trident/releases/download/v26.10.1/trident-installer-26.10.1.tar.gz
-tar -xf trident-installer-26.10.1.tar.gz
+wget https://github.com/NetApp/trident/releases/download/v26.10.2/trident-installer-26.10.2.tar.gz
+tar -xf trident-installer-26.10.2.tar.gz
 cd trident-installer
 ----
 .. Spostati in una posizione nel percorso del bin:

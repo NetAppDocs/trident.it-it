@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-concepts/vol-access-groups.html 
-keywords: volume access groups, element, solidfire, chap, Trident, hci, netapp hci, storage system, access volumes, 
+keywords: volume access groups, element, solidfire, chap, Trident, storage system, access volumes, 
 summary: Scopri di più su come Trident utilizza i gruppi di accesso ai volumi. 
 ---
 = Gestione del gruppo di accesso al volume Trident
