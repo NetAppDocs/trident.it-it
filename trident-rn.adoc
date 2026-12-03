@@ -67,6 +67,18 @@ Scopri le novità in NetApp Trident e Trident Protect, inclusi miglioramenti, co
 
 
 
+[[trident-protect]]
+=== Trident Protect
+
+
+
+==== Correzioni
+
+* Corretta la pulizia di AppMirrorRelationship (AMR) che eliminava le risorse che l'applicazione `resourceFilter` escludeva. Ciò si verificava quando l'AMR veniva reimpostato su `Established` dopo un failover. La pulizia ora segue il `resourceFilter`.
+
+
+
+
 [[whats-new-in-26-10]]
 == Novità della versione 26.10
 
