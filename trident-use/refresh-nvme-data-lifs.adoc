@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-use/refresh-nvme-data-lifs.html 
-keywords: Trident, NVMe, NVMe/TCP, data LIF, ONTAP SAN, ASA r2 
+keywords: Trident, NVMe, NVMe TCP, data LIF, ONTAP SAN, ASA r2 
 summary: Configura Trident per aggiornare i LIF dati NVMe per i volumi pubblicati. 
 ---
 = Aggiorna i LIF dei dati NVMe
