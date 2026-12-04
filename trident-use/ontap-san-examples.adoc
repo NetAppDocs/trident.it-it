@@ -68,7 +68,7 @@ NOTE: Se stai utilizzando credenziali "vsadmin", `managementLIF` devi essere que
 | `chapInitiatorSecret` | Segreto iniziatore CHAP. Necessario se `useCHAP=true` | "" 
 
 
-| `labels` | Set di etichette arbitrarie formattate con JSON da applicare sui volumi | "" 
+| `labels` | Insieme di etichette arbitrarie in formato JSON da applicare ai volumi sul sistema storage ONTAP. Si tratta di etichette di storage-volume, non di etichette Kubernetes sul PersistentVolume (PV). | "" 
 
 
 | `chapTargetInitiatorSecret` | CHAP target Initiator secret. Necessario se `useCHAP=true` | "" 
@@ -109,17 +109,17 @@ NOTE: Quando l'aggregato viene aggiornato in SVM, viene aggiornato automaticamen
 
 *Non specificare per i sistemi ASA r2*.
 
-*Non specificare quando  `useBalancedPlacement` è impostato su  `true`.*
+*Non specificare quando  `useBalancedPlacement` è impostato su  `"true"`.*
  a| 
 ""
 
 
 
 | `useBalancedPlacement`  a| 
-Delega la selezione dell'aggregato per i nuovi volumi a ONTAP [Boolean]. Richiede ONTAP 9.19.1 o versioni successive e  `useREST` impostato su  `true`. Non può essere combinato con  `aggregate`.
+Delega a ONTAP la selezione dell'aggregato per i nuovi volumi. Per abilitare, impostalo sulla stringa `"true"`. Richiede ONTAP 9.19.1 o versioni successive e `useREST` impostato su `true`. Non puoi combinarlo con `aggregate`.
 
 Consulta la documentazione link:ontap-balanced-placement.html["Usa un posizionamento bilanciato con i backend ONTAP"] per requisiti ed esempi.
-| `false` 
+| `"false"` 
 
 
 | `limitAggregateUsage` | Il provisioning non riesce se l'utilizzo è superiore a questa percentuale. Se si utilizza un backend Amazon FSX per NetApp ONTAP, non specificare  `limitAggregateUsage`. Fornito `fsxadmin` e `vsadmin` non contiene le autorizzazioni necessarie per recuperare l'utilizzo dell'aggregato e limitarlo mediante Trident. *Non specificare per i sistemi ASA r2*. | "" (non applicato per impostazione predefinita) 
@@ -435,7 +435,7 @@ managementLIF: 10.0.0.1
 svm: svm_iscsi
 username: vsadmin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .Esempio NVMe/TCP

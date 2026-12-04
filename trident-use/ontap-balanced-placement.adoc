@@ -57,7 +57,7 @@ Il valore predefinito di `useBalancedPlacement` dipende dal sistema storage:
 | ONTAP unificato (AFF, FAS, ASA) | `false` | Trident seleziona gli aggregati a meno che tu non abiliti il posizionamento bilanciato. 
 
 
-| NetApp AFX (ONTAP 9.19.1 o versioni successive) | `true` | È richiesto un posizionamento bilanciato. Impostare  `useBalancedPlacement` su  `false` causa il fallimento della convalida del backend. 
+| NetApp AFX (ONTAP 9.19.1 o versioni successive) | `true` | È richiesto un posizionamento bilanciato. Impostare  `useBalancedPlacement` su  `"false"` causa il fallimento della convalida del backend. 
 
 
 | NetApp AFX (versioni precedenti a ONTAP 9.19.1) | `false` | Il posizionamento bilanciato non è disponibile. 
@@ -72,7 +72,7 @@ Il valore predefinito di `useBalancedPlacement` dipende dal sistema storage:
 | Parametro | Descrizione | Predefinito 
 
 
-| `useBalancedPlacement` | Delega la selezione aggregata per i nuovi volumi a ONTAP. Imposta questa opzione alla radice della configurazione del backend o sui singoli pool virtuali. | `false`; `true` per AFX su ONTAP 9.19.1 o versioni successive 
+| `useBalancedPlacement` | Delega la selezione dell'aggregato per i nuovi volumi a ONTAP. Imposta questa opzione sulla stringa `"true"` alla radice della configurazione del backend o sui singoli pool virtuali. | `"false"`; `"true"` per AFX su ONTAP 9.19.1 o versioni successive 
 |===
 
 
@@ -105,7 +105,7 @@ dataLIF: 10.0.0.2
 svm: trident_svm
 username: cluster-admin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 L'esempio seguente consente un posizionamento bilanciato utilizzando  `TridentBackendConfig`:
 
@@ -121,7 +121,7 @@ spec:
   backendName: nas-balanced-placement
   managementLIF: 10.0.0.1
   svm: trident_svm
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
   credentials:
     name: backend-tbc-ontap-nas-secret
 ----
@@ -140,7 +140,7 @@ password: <password>
 storage:
 - labels:
     performance: gold
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
 - labels:
     performance: bronze
 ----
@@ -156,14 +156,14 @@ La creazione o l'aggiornamento del backend non riesce nei seguenti casi:
 | Configurazione | Risultato 
 
 
-| `useBalancedPlacement: true` su ONTAP precedente alla versione 9.19.1 | La convalida non è riuscita. Aggiorna a ONTAP 9.19.1 o versione successiva. 
+| `useBalancedPlacement: "true"` su ONTAP precedente alla versione 9.19.1 | La convalida non è riuscita. Aggiorna a ONTAP 9.19.1 o versione successiva. 
 
 
-| `useBalancedPlacement: true` su un backend utilizzando ZAPI | La convalida non è riuscita. Configura il backend per usare REST. 
+| `useBalancedPlacement: "true"` su un backend utilizzando ZAPI | La convalida non è riuscita. Configura il backend per usare REST. 
 
 
-| `useBalancedPlacement: true` combinato con aggregati specifici | La convalida non è riuscita. Rimuovi la configurazione dell'aggregate o disabilita il posizionamento bilanciato. 
+| `useBalancedPlacement: "true"` combinato con aggregati specifici | La convalida non è riuscita. Rimuovi la configurazione dell'aggregate o disabilita il posizionamento bilanciato. 
 
 
-| `useBalancedPlacement: false`su AFX con ONTAP 9.19.1 o versioni successive | La convalida non è riuscita. Per AFX su ONTAP 9.19.1 o versioni successive è richiesto un posizionamento bilanciato. 
+| `useBalancedPlacement: "false"`su AFX con ONTAP 9.19.1 o versioni successive | La convalida non è riuscita. Per AFX su ONTAP 9.19.1 o versioni successive è richiesto un posizionamento bilanciato. 
 |===

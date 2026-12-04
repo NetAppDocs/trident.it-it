@@ -66,7 +66,7 @@ NOTE: Solo per i sistemi NetApp AFX `ontap-nas` è supportato.
 | `autoExportCIDRs` | Elenco di CIDR per filtrare gli IP dei nodi di Kubernetes rispetto a quando `autoExportPolicy` è attivato. Utilizzando le `autoExportPolicy` opzioni e `autoExportCIDRs`, Trident può gestire automaticamente i criteri di esportazione. | ["0,0.0,0/0", ":/0"]» 
 
 
-| `labels` | Set di etichette arbitrarie formattate con JSON da applicare sui volumi | "" 
+| `labels` | Insieme di etichette arbitrarie in formato JSON da applicare ai volumi sul sistema storage ONTAP. Si tratta di etichette di storage-volume, non di etichette Kubernetes sul PersistentVolume (PV). | "" 
 
 
 | `clientCertificate` | Valore del certificato client codificato con base64. Utilizzato per l'autenticazione basata su certificato | "" 
@@ -100,19 +100,19 @@ NOTE: Quando l'aggregato viene aggiornato in SVM, viene aggiornato automaticamen
 
 *Non specificare per i sistemi di archiviazione AFX.*
 
-*Non specificare quando  `useBalancedPlacement` è impostato su  `true`.*
+*Non specificare quando  `useBalancedPlacement` è impostato su  `"true"`.*
  a| 
 ""
 
 
 
 | `useBalancedPlacement`  a| 
-Delega la selezione dell'aggregato per i nuovi volumi a ONTAP [Boolean]. Richiede ONTAP 9.19.1 o versioni successive e  `useREST` impostato su  `true`. Non può essere combinato con  `aggregate`.
+Delega a ONTAP la selezione dell'aggregato per i nuovi volumi. Per abilitare, impostalo sulla stringa `"true"`. Richiede ONTAP 9.19.1 o versioni successive e `useREST` impostato su `true`. Non puoi combinarlo con `aggregate`.
 
 Consulta la documentazione link:ontap-balanced-placement.html["Usa un posizionamento bilanciato con i backend ONTAP"] per requisiti ed esempi.
 
-*Se specificato, impostalo sempre su  `true` per i sistemi storage AFX su ONTAP 9.19.1 o versioni successive.*
-| `false`; `true` per sistemi di storage AFX su ONTAP 9.19.1 o versioni successive 
+*Se specificato, impostalo sempre su  `"true"` per i sistemi storage AFX su ONTAP 9.19.1 o versioni successive.*
+| `"false"`; `"true"` per sistemi di storage AFX su ONTAP 9.19.1 o versioni successive 
 
 
 | `limitAggregateUsage` | Il provisioning non riesce se l'utilizzo è superiore a questa percentuale. *Non si applica ad Amazon FSx per ONTAP*. *Non specificare per i sistemi di archiviazione AFX.* | "" (non applicato per impostazione predefinita) 
@@ -403,7 +403,7 @@ dataLIF: 10.0.0.2
 svm: svm_nfs
 username: vsadmin
 password: password
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .Esempio di indirizzi IPv6

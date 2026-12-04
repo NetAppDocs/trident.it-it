@@ -56,7 +56,7 @@ Grazie ai Kubernetes CRD e allo snapshot etcd del cluster Kubernetes, puoi ripri
 [[svm-replication-and-recovery]]
 == Replica e recovery di SVM
 
-Trident non può configurare le relazioni di replica, tuttavia, l'amministratore dello storage può utilizzare https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-svm-replication-concept.html["SnapMirror di ONTAP"^] per replicare una SVM.
+Trident non configura le relazioni di replica SnapMirror a livello di SVM. L'amministratore dello storage deve utilizzare  https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-svm-replication-concept.html["SnapMirror di ONTAP"^] per replicare una SVM.
 
 In caso di disastro, è possibile attivare la SVM di destinazione di SnapMirror per iniziare a fornire i dati. Una volta ripristinati i sistemi, è possibile tornare al sistema primario.
 
@@ -75,7 +75,7 @@ Quando si utilizza la funzione di replica SVM di SnapMirror, considerare quanto 
 
 È possibile utilizzare link:https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-svm-replication-workflow-concept.html["ONTAP: Replica SVM SnapMirror"^] Per creare la relazione di replica SVM.
 
-SnapMirror consente di impostare le opzioni per il controllo degli elementi da replicare. È necessario sapere quali opzioni sono state selezionate durante la preformatura <<Ripristino di SVM mediante Trident>>.
+SnapMirror ti consente di impostare opzioni per controllare cosa replicare. Annota le opzioni selezionate perché influiscono su <<Ripristino di SVM mediante Trident>>.
 
 * link:https://docs.netapp.com/us-en/ontap/data-protection/replicate-entire-svm-config-task.html["-identity-preserve true"^] Replica l'intera configurazione SVM.
 * link:https://docs.netapp.com/us-en/ontap/data-protection/exclude-lifs-svm-replication-task.html["-discard-configs network"^] Esclude le LIF e le relative impostazioni di rete.
@@ -91,7 +91,7 @@ Trident non rileva automaticamente i guasti della SVM. In caso di disastro, l'am
 
 .Fasi
 . Annullare i trasferimenti SnapMirror pianificati e in corso, interrompere la relazione di replica, arrestare la SVM di origine e attivare la SVM di destinazione di SnapMirror.
-. Se specificato `-identity-preserve false` oppure `-discard-config network` Durante la configurazione della replica SVM, aggiornare `managementLIF` e. `dataLIF` Nel file di definizione backend Trident.
+. Se hai specificato `-identity-preserve false` o `-discard-configs network` durante la configurazione della replica SVM, aggiorna `managementLIF` e `dataLIF` nel file di definizione del backend Trident.
 . Confermare `storagePrefix` È presente nel file di definizione backend Trident. Questo parametro non può essere modificato. Omettere `storagePrefix` l'aggiornamento del backend non riesce.
 . Aggiornare tutti i backend richiesti per riflettere il nuovo nome SVM di destinazione utilizzando:
 +
@@ -99,7 +99,7 @@ Trident non rileva automaticamente i guasti della SVM. In caso di disastro, l'am
 ----
 ./tridentctl update backend <backend-name> -f <backend-json-file> -n <namespace>
 ----
-. Se specificato `-identity-preserve false` oppure `discard-config network`, è necessario eseguire il bounce di tutti i pod di applicazioni.
+. Se hai specificato  `-identity-preserve false` o  `-discard-configs network`, riavvia i pod dell'applicazione affinché si riconnettano usando la configurazione di rete dell'SVM di destinazione.
 +
 
 NOTE: Se specificato `-identity-preserve true`, tutti i volumi con provisioning da Trident iniziano a fornire i dati quando viene attivata la SVM di destinazione.
@@ -108,15 +108,60 @@ NOTE: Se specificato `-identity-preserve true`, tutti i volumi con provisioning 
 
 
 
+[[planned-migration-using-svm-dr]]
+=== Migrazione pianificata tramite SVM-DR
+
+Usa questo flusso di lavoro per spostare i carichi di lavoro NFS o iSCSI gestiti da Trident in un array ONTAP di destinazione utilizzando una relazione SVM-DR. La replica SVM e lo switchover vengono configurati ed eseguiti in ONTAP; Trident non crea né attiva la relazione SVM-DR.
+
+Il flusso di lavoro si applica ai seguenti driver Trident:
+
+[cols="1,2,2"]
+|===
+| Protocollo | Driver standard | Fattore trainante dell'economia 
+
+
+| NFS | `ontap-nas` (FlexVol per PVC) | `ontap-nas-economy` (qtree in FlexVols condivisi) 
+
+
+| ISCSI | `ontap-san` (LUN in una FlexVol per PVC) | `ontap-san-economy` (più LUN in FlexVols condivisi) 
+|===
+.Prima di iniziare
+* Verifica che i sistemi ONTAP di origine e destinazione soddisfino i requisiti ONTAP per SVM-DR e siano in peering e raggiungibili. Segui link:https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-svm-replication-workflow-concept.html["Flusso di lavoro della replica SVM di ONTAP"^] per configurare la relazione.
+* Crea un backend Trident distinto per ogni SVM, come descritto in <<Replica e recovery di SVM>>. Mantieni la configurazione del backend esistente, inclusi `storagePrefix`; Trident non ti consente di modificare `storagePrefix` dopo la creazione del backend.
+* Decidi se utilizzare `-identity-preserve true` o `-identity-preserve false`. Con `-identity-preserve false` o `-discard-configs network`, pianifica di aggiornare i LIF del backend e riavviare i pod dell'applicazione dopo l'attivazione.
+* Verifica che i nodi worker possano raggiungere le interfacce dati NFS o iSCSI di destinazione. Per iSCSI, verifica anche che i percorsi di destinazione e la configurazione CHAP siano utilizzabili dai nodi.
+
+
+.Fasi
+. Metti in pausa o interrompi le scritture dell'applicazione e i carichi di lavoro in base ai requisiti di ripristino dell'applicazione.
+. In ONTAP, esegui un aggiornamento finale di SnapMirror e uno switchover pianificato alla SVM di destinazione. Segui il workflow di ONTAP per i comandi ONTAP esatti e i controlli.
+. Quando la SVM di destinazione è attiva, aggiorna la definizione del backend Trident per usare la SVM di destinazione. Se hai specificato  `-identity-preserve false` o  `-discard-configs network`, aggiorna anche  `managementLIF` e  `dataLIF`. Mantieni  `storagePrefix` esistente.
++
+Per un backend gestito con `tridentctl`, aggiornalo con:
+
++
+[listing]
+----
+./tridentctl update backend <backend-name> -f <backend-json-file> -n <namespace>
+----
++
+Per un backend gestito da un `TridentBackendConfig`, aggiorna e applica invece quella risorsa.
+
+. Verifica che il backend sia online. Ad esempio, utilizza `tridentctl get backend -n <namespace>` o controlla lo stato corrispondente `TridentBackendConfig`.
+. Verifica che i PVC esistenti rimangano associati e che le applicazioni possano leggere e scrivere i relativi dati. Prima di riprendere i carichi di lavoro, verifica che i mount NFS o le sessioni iSCSI utilizzino l'SVM di destinazione.
+. Se hai specificato  `-identity-preserve false` o  `-discard-configs network`, riavvia i pod dell'applicazione dopo aver verificato che i percorsi di destinazione siano disponibili.
+
+
+Non importare i volumi replicati come nuovi PVC quando continui a utilizzare i volumi esistenti gestiti da Trident. In caso di failover di emergenza o failback, coordina la risincronizzazione di SnapMirror e l'attivazione della SVM con l'amministratore ONTAP, quindi aggiorna i backend Trident alla SVM attiva, se necessario.
+
+
+
 [[volume-replication-and-recovery]]
 == Replica e recovery dei volumi
 
-Trident non può configurare le relazioni di replica di SnapMirror, tuttavia l'amministratore dello storage può utilizzare link:https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-disaster-recovery-concept.html["Replica e ripristino di ONTAP SnapMirror"^] per replicare i volumi creati da Trident.
+Trident supporta la creazione e la gestione di relazioni a livello di volume SnapMirror utilizzando `TridentMirrorRelationship` risorse. Per i driver, i requisiti e le procedure supportati, vedere link:../trident-use/vol-volume-replicate.html["Replica dei volumi con SnapMirror"].
 
-È quindi possibile importare i volumi recuperati in Trident utilizzando link:../trident-use/vol-import.html["importazione di volumi tridentctl"].
-
-
-NOTE: L'importazione di volumi è supportata con il driver  `ontap-san-economy`. L'importazione di Qtree con il driver  `ontap-nas-economy` è una funzionalità Tech Preview e non è supportata per l'uso in produzione. L'importazione non è supportata con il driver  `ontap-nas-flexgroup`. Per i dettagli, consulta link:../trident-use/vol-import.html["Importa i volumi Trident"].
+Per il ripristino di emergenza a livello di SVM, vedi <<Replica e recovery di SVM>>. Dopo un flusso di lavoro di ripristino a livello di storage, puoi importare i volumi supportati in Trident utilizzando link:../trident-use/vol-import.html["Importa i volumi Trident"]. L'importazione di volumi è supportata con  `ontap-nas`,  `ontap-nas-flexgroup`,  `ontap-san` e  `ontap-san-economy`. L'importazione di qtree con  `ontap-nas-economy` è una funzionalità Tech Preview e non è supportata per l'uso in produzione. Per dettagli e procedure specifici del driver, vedi link:../trident-use/vol-import.html["Importa i volumi Trident"].
 
 
 
