@@ -103,6 +103,9 @@ La tabella seguente illustra lo stato dello spazio dei nomi di destinazione di e
 
 |===
 
+NOTE: Puoi usare le annotazioni su  `AppMirrorRelationship` per controllare le esclusioni di ResourceDelete e i metadati del namespace ripristinati durante le operazioni di replica. Per i dettagli, consulta link:trident-protect-restore-settings.html#supported-annotations["Annotazioni supportate"].
+
+
 NOTE: È possibile configurare Trident Protect in modo che blocchi e sblocchi i file system durante le operazioni di protezione dei dati. link:trident-protect-requirements.html#protecting-data-with-kubevirt-vms["Scopri di più sulla configurazione del congelamento del file system con Trident Protect"].
 
 

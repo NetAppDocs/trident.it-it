@@ -76,7 +76,7 @@ Impostare sull'identità del workload ("Azure.workload.Identity/client-id: Xxxxx
 
 
 | `k8sTimeout`  a| 
-Timeout per le operazioni di Kubernetes, specificato come numero intero di secondi.
+Timeout per le operazioni di Kubernetes, specificato come numero intero di secondi. Inserisci `180` per 180 secondi; non usare un suffisso di durata come `180s`.
 
 
 NOTE: IL `k8sTimeout` il parametro è applicabile solo per l'installazione Trident .

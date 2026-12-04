@@ -21,6 +21,9 @@ Prima di iniziare l'installazione, link:../trident-get-started/requirements.html
 IMPORTANT: Non eliminare la `TridentOrchestrator` risorsa personalizzata (CR) durante il processo di disinstallazione. La `TridentOrchestrator` CR conserva la configurazione del backend e della classe di archiviazione, necessaria dopo l'installazione dell'operatore certificato.
 
 
+NOTE: Se configuri `k8sTimeout` nel `TridentOrchestrator` CR, specifica un numero intero di secondi (ad esempio, `180`). Non aggiungere un suffisso di durata come `s` (`180s` non è valido).
+
+
 
 [[switch-from-the-community-operator]]
 == Passa dall'operatore della community

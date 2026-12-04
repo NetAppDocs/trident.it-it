@@ -39,11 +39,11 @@ Quando si effettua l'aggiornamento alla versione più recente di Trident, tenere
 
 Le versioni Trident seguono una convenzione di denominazione basata sulla data `YY.MM`, dove "YY" è l'ultima cifra dell'anno e "MM" è il mese. I rilasci di DOT seguono una `YY.MM.X` convenzione, dove "X" è il livello di patch. Selezionare la versione a cui eseguire l'aggiornamento in base alla versione da cui si sta eseguendo l'aggiornamento.
 
-* È possibile eseguire un aggiornamento diretto a qualsiasi release di destinazione che si trova all'interno di una finestra di quattro release della versione installata. Ad esempio, è possibile aggiornare direttamente da 24,06 (o qualsiasi versione a 24,06 punti) a 25,06.
-* Se stai eseguendo l'aggiornamento da una versione al di fuori della finestra di quattro release, esegui un aggiornamento in più fasi. Utilizza le istruzioni di aggiornamento per la versione precedente da cui stai eseguendo l'aggiornamento per passare alla versione più recente che rientra nella finestra di quattro release. Ad esempio, se stai utilizzando la versione 23.07 e vuoi eseguire l'aggiornamento alla 25.06:
+* Puoi eseguire un aggiornamento diretto a qualsiasi release di destinazione che rientri in un intervallo di tre release rispetto alla versione installata. Ad esempio, puoi eseguire direttamente l'aggiornamento dalla 25.10 (o da qualsiasi dot release della 25.10) alla 26.06.
+* Se stai eseguendo l'aggiornamento da una versione al di fuori della finestra di tre versioni, esegui un aggiornamento in più fasi. Usa le istruzioni di aggiornamento per la versione precedente da cui stai eseguendo l'aggiornamento per passare alla versione più recente che rientra nella finestra di tre versioni. Ad esempio, se stai utilizzando la versione 25.06 e desideri eseguire l'aggiornamento alla versione 26.10:
 +
-.. Primo aggiornamento dal 23.07 al 24.06.
-.. Quindi aggiorna dalla versione 24.06 alla versione 25.06.
+.. Primo upgrade dal 25.06 al 26.02.
+.. Quindi esegui l'aggiornamento dalla versione 26.02 alla 26.10.
 
 
 

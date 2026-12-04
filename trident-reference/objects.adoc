@@ -171,7 +171,7 @@ Questi parametri determinano quali pool di storage gestiti da Trident devono ess
 | Attributo | Tipo | Valori | Offerta | Richiesta | Supportato da 
 
 
-| supporti^1^ | stringa | hdd, ibrido, ssd | Il pool contiene supporti di questo tipo; ibridi significa entrambi | Tipo di supporto specificato | ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san 
+| supporti^1^ | stringa | hdd, ibrido, ssd | Pool pubblicizza questo tipo di supporto; `hybrid` indica sia HDD che SSD | Tipo di supporto facoltativo utilizzato per filtrare i pool idonei | ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san 
 
 
 | ProvisioningType | stringa | sottile, spesso | Il pool supporta questo metodo di provisioning | Metodo di provisioning specificato | thick: all ONTAP; thin: all ONTAP e solidfire-san 
@@ -196,6 +196,8 @@ ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san, azu
 ^1^: Non supportato dai sistemi ONTAP Select
 
 Nella maggior parte dei casi, i valori richiesti influiscono direttamente sul provisioning; ad esempio, la richiesta di thick provisioning comporta un volume con provisioning spesso. Tuttavia, un pool di storage di elementi utilizza i valori IOPS minimi e massimi offerti per impostare i valori QoS, piuttosto che il valore richiesto. In questo caso, il valore richiesto viene utilizzato solo per selezionare il pool di storage.
+
+L `media`attributo è facoltativo, anche per i driver NAS. Se specificato, filtra i pool in base al tipo di supporto oltre agli altri attributi richiesti. Se nessun pool corrisponde a tutti gli attributi richiesti, Trident non può eseguire il provisioning del volume. Ometti `media` a meno che tu non debba filtrare i pool in base al tipo di supporto.
 
 Idealmente, è possibile utilizzare `attributes` da soli per modellare le qualità dello storage necessarie per soddisfare le esigenze di una particolare classe. Trident rileva e seleziona automaticamente i pool di storage che corrispondono a _tutti_ di `attributes` specificato dall'utente.
 

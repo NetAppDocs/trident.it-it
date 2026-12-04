@@ -131,11 +131,29 @@ storageClassMapping:
 [[supported-annotations]]
 == Annotazioni supportate
 
-Questa sezione elenca le annotazioni supportate per la configurazione di vari comportamenti nel sistema. Se un'annotazione non viene impostata esplicitamente dall'utente, il sistema utilizzerà il valore predefinito.
+Questa sezione elenca le annotazioni supportate per configurare diversi comportamenti nel sistema. Aggiungile sotto `metadata.annotations` sulla risorsa personalizzata appropriata. Se un'annotazione non viene impostata esplicitamente, il sistema utilizza il valore predefinito.
 
-[cols="1,1,3,1"]
+[cols="1,1,4,2"]
 |===
 | Annotazione | Tipo | Descrizione | Valore predefinito 
+
+
+| protect.trident.netapp.io/delete-exclusion-list-add | stringa | Voci separate da virgole `group/Kind` da escludere da ResourceDelete (ovvero, per evitarne l'eliminazione), oltre alle esclusioni predefinite. Per i tipi API principali, usa `Kind` o `/Kind`. Si applica a `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, `ShutdownSnapshot` e `AppMirrorRelationship`. | Non impostato 
+
+
+| protect.trident.netapp.io/delete-exclusion-list-remove | stringa | Voci `group/Kind` separate da virgole da rimuovere dall'elenco di esclusione ResourceDelete, consentendo l'eliminazione di tali tipi. Ad esempio, `route.openshift.io/Route`. Per i tipi core API, usa `Kind` o `/Kind`. Vale per `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, `ShutdownSnapshot` e `AppMirrorRelationship`. | Non impostato 
+
+
+| protect.trident.netapp.io/restore-namespace-annotations-exclusion-add | stringa | Chiavi di annotazione del namespace separate da virgole da escludere dalla copia dall'archivio durante il ripristino. Si applica a `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, e `AppMirrorRelationship`. | Non impostato 
+
+
+| protect.trident.netapp.io/restore-namespace-annotations-exclusion-remove | stringa | Chiavi di annotazione dello spazio dei nomi separate da virgole da ripristinare anche se altrimenti verrebbero escluse. Si applica a `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` e `AppMirrorRelationship`. | Non impostato 
+
+
+| protect.trident.netapp.io/restore-skip-all-namespace-annotations | stringa | Imposta su `"true"` per saltare la copia di tutte le annotazioni dello spazio dei nomi dall'archivio durante il ripristino. Si applica a `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` e `AppMirrorRelationship`. | Non impostato 
+
+
+| protect.trident.netapp.io/restore-skip-all-namespace-labels | stringa | Imposta su `"true"` per saltare la copia di tutte le etichette dello spazio dei nomi dall'archivio durante il ripristino. Si applica a `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` e `AppMirrorRelationship`. | Non impostato 
 
 
 | proteggi.trident.netapp.io/data-mover-timeout-sec | stringa | Tempo massimo (in secondi) consentito per l'interruzione dell'operazione di spostamento dei dati. | "300" 

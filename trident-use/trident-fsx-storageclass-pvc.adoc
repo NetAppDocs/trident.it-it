@@ -389,7 +389,6 @@ metadata:
 provisioner: csi.trident.netapp.io
 parameters:
   backendType: "ontap-nas"
-  media: "ssd"
   provisioningType: "thin"
   snapshots: "true"
 mountOptions:
@@ -407,7 +406,7 @@ Questi parametri determinano quali pool di storage gestiti da Trident devono ess
 | Attributo | Tipo | Valori | Offerta | Richiesta | Supportato da 
 
 
-| supporti^1^ | stringa | hdd, ibrido, ssd | Il pool contiene supporti di questo tipo; ibridi significa entrambi | Tipo di supporto specificato | ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san 
+| supporti^1^ | stringa | hdd, ibrido, ssd | Pool pubblicizza questo tipo di supporto; `hybrid` indica sia HDD che SSD | Tipo di supporto facoltativo utilizzato per filtrare i pool idonei | ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san 
 
 
 | ProvisioningType | stringa | sottile, spesso | Il pool supporta questo metodo di provisioning | Metodo di provisioning specificato | thick: all ONTAP; thin: all ONTAP e solidfire-san 
